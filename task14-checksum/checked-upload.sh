@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
 # checked-upload.sh — загрузка с проверкой контрольной суммы на приёме
-# ВПИШИТЕ пароль и сумму из вывода: shasum -a 256 myapp-1.0.1.tar.gz
-PASSWORD="____"
-SUM="____"
+SUM="${SUM:-9983ac195c37fb6505f71028c07601fdcfacefc38041365c4fff30cd630f02ca}"
 
-curl -u admin:$PASSWORD \
+curl -u admin \
   -H "X-Checksum-Sha256:$SUM" \
   -T myapp-1.0.1.tar.gz \
   -w "\nHTTP-код: %{http_code}\n" \
